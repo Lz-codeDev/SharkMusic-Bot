@@ -1,0 +1,97 @@
+server:
+  # Railway asigna PORT automáticamente; en local o red privada usa 2333
+  port: ${PORT:2333}
+  address: 0.0.0.0
+  http2:
+    enabled: false
+
+lavalink:
+  plugins:
+    # Plugin oficial de YouTube actualizado para Lavalink v4 (evita bloqueos del parser antiguo)
+    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.2"
+      repository: "https://maven.lavalink.dev/releases"
+      snapshot: false
+  server:
+    password: "${LAVALINK_PASSWORD:youshallnotpass}"
+    sources:
+      # Desactivar siempre el parser antiguo de YouTube para usar youtube-plugin
+      youtube: false
+      bandcamp: true
+      soundcloud: true
+      twitch: true
+      vimeo: true
+      nico: true
+      http: true
+      local: false
+    filters:
+      volume: true
+      equalizer: true
+      karaoke: true
+      timescale: true
+      tremolo: true
+      vibrato: true
+      distortion: true
+      rotation: true
+      channelMix: true
+      lowPass: true
+    bufferDurationMs: 400
+    frameBufferDurationMs: 5000
+    opusEncodingQuality: 10
+    resamplingQuality: HIGH
+    trackStuckThresholdMs: 10000
+    useSeekGhosting: true
+    youtubePlaylistLoadLimit: 6
+    playerUpdateInterval: 5
+    youtubeSearchEnabled: true
+    soundcloudSearchEnabled: true
+    gc-warnings: true
+    sessionResuming:
+      enabled: true
+      timeout: 60
+
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: true
+    allowDirectVideoIds: true
+    allowDirectPlaylistIds: true
+    # Rotación de múltiples clientes InnerTube para evitar bloqueos y límites de YouTube
+    clients:
+      - ANDROID_VR
+      - ANDROID_MUSIC
+      - IOS
+      - MWEB
+      - TV
+      - WEB
+      - MUSIC
+    oauth:
+      # Cambia a true solo si generas un refreshToken con una cuenta secundaria de YouTube
+      enabled: false
+      # refreshToken: "tu_refresh_token_aqui"
+      # skipInitialization: false
+    # Si la IP compartida de Railway llega a pedir verificación de bot, descomenta y añade tu poToken:
+    # poToken:
+    #   token: "tu_po_token_aqui"
+    #   visitorData: "tu_visitor_data_aqui"
+    # Opcional: servidor remoto de descifrado (yt-cipher)
+    # remoteCipher:
+    #   url: "https://tu-yt-cipher.railway.app"
+    #   password: "tu_password_cipher"
+
+metrics:
+  prometheus:
+    enabled: false
+
+sentry:
+  dsn: ""
+  environment: ""
+
+logging:
+  file:
+    path: ./logs/
+    max-history: 7
+    max-size: 50MB
+  level:
+    root: INFO
+    lavalink: INFO
+    dev.lavalink.youtube: INFO

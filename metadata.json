@@ -1,0 +1,6 @@
+{
+  "name": "Cadencia — Bot de Música para Discord",
+  "description": "Bot completo de música para Discord con botones interactivos, Lavalink v4.2 (soporte DAVE y plugin de YouTube anti-bloqueo), listo para Railway y GitHub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
