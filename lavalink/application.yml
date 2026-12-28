@@ -73,10 +73,11 @@ plugins:
     # poToken:
     #   token: "tu_po_token_aqui"
     #   visitorData: "tu_visitor_data_aqui"
-    # Opcional: servidor remoto de descifrado (yt-cipher)
-    # remoteCipher:
-    #   url: "https://tu-yt-cipher.railway.app"
-    #   password: "tu_password_cipher"
+    # Descifrado remoto (yt-cipher). El descifrado local del plugin falla con el
+    # reproductor actual de YouTube. Instancia pública, sin contraseña.
+    remoteCipher:
+      url: "https://cipher.kikkia.dev/"
+      userAgent: "sharkmusic-bot"
 
 metrics:
   prometheus:
