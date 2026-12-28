@@ -2,7 +2,7 @@ import http from "node:http";
 import { Client, GatewayIntentBits, MessageFlags } from "discord.js";
 import { LavalinkManager } from "lavalink-client";
 import { config, validateConfig } from "./config.js";
-import { registerSlashCommands } from "./deploy-commands.js";
+import { clearGuildCommands, registerSlashCommands } from "./deploy-commands.js";
 import { applyAudioFilter } from "./filters.js";
 import {
   COLORS,
@@ -377,8 +377,18 @@ async function handleSlashCommand(interaction) {
       });
     }
 
+    // "cancion" es el nombre que usaba la versión anterior de /play y que
+    // Discord puede seguir enviando desde comandos antiguos.
+    const query =
+      interaction.options.getString("busqueda") ?? interaction.options.getString("cancion");
+    if (!query) {
+      return interaction.reply({
+        embeds: [buildErrorEmbed("Escribe el nombre o enlace de la canción en `/play`.")],
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+
     await interaction.deferReply();
-    const query = interaction.options.getString("busqueda", true);
 
     try {
       const player =
@@ -858,6 +868,7 @@ client.once("clientReady", async () => {
   await registerSlashCommands().catch((err) => {
     console.error("[Comandos] No se pudieron sincronizar comandos al iniciar:", err?.message || err);
   });
+  await clearGuildCommands([...client.guilds.cache.keys()]);
 });
 
 // Protección contra cierres inesperados
