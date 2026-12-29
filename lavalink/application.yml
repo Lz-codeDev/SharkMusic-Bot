@@ -64,11 +64,13 @@ plugins:
       - TV
       - WEB
       - MUSIC
+    # YouTube pide "confirma que no eres un bot" a las IPs de centros de datos.
+    # Para evitarlo, inicia sesión con una cuenta SECUNDARIA de Google:
+    # pon YOUTUBE_OAUTH_ENABLED=true, sigue el código que sale en los logs y
+    # guarda el token resultante en YOUTUBE_REFRESH_TOKEN.
     oauth:
-      # Cambia a true solo si generas un refreshToken con una cuenta secundaria de YouTube
-      enabled: false
-      # refreshToken: "tu_refresh_token_aqui"
-      # skipInitialization: false
+      enabled: ${YOUTUBE_OAUTH_ENABLED:false}
+      refreshToken: "${YOUTUBE_REFRESH_TOKEN:}"
     # Si la IP compartida de Railway llega a pedir verificación de bot, descomenta y añade tu poToken:
     # poToken:
     #   token: "tu_po_token_aqui"
