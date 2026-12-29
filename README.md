@@ -37,7 +37,10 @@ Bot de música completo en **Node.js 20 + discord.js v14 + lavalink-client v2.11
 
 ## Sobre bloqueos de YouTube en IPs compartidas
 - El servidor Lavalink ya incluye `youtube-plugin:1.18.2` con rotación automática de clientes InnerTube (`ANDROID_VR`, `ANDROID_MUSIC`, `IOS`, `MWEB`, `TV`, `WEB`, `MUSIC`) y el bot hace fallback automático a **SoundCloud (`scsearch`)** si una búsqueda falla.
-- Si en algún momento la IP compartida de Railway recibe captcha o límite de YouTube, edita `/lavalink/application.yml` y activa `oauth` (con una cuenta secundaria) o `poToken`, o usa un nodo Lavalink externo con IP residencial.
+- Si YouTube bloquea la IP de Railway (casi ninguna canción carga), activa el inicio de sesión en el servicio **Lavalink** con una cuenta **secundaria** de Google (la cuenta puede ser sancionada):
+  1. Añade `YOUTUBE_OAUTH_ENABLED=true` y despliega.
+  2. En los logs aparece un código; introdúcelo en <https://www.google.com/device>.
+  3. Copia el refresh token que imprimen los logs a la variable `YOUTUBE_REFRESH_TOKEN` y vuelve a desplegar.
 
 ## Controles interactivos incluidos
 - **Botones fila 1:** Anterior, Pausar / Reanudar, Siguiente, Bucle (Desactivado / Canción / Cola), Stop.
